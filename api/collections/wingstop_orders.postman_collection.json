@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Wingstop Orders",
+    "_postman_id": "kds-automation-collection",
+    "description": "KDS automation order placement collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "https://api-staging.wingstop.com"},
+    {"key": "store_id", "value": "STORE_001"},
+    {"key": "order_id", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Authenticate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var response = pm.response.json();",
+              "pm.environment.set('auth_token', response.token);",
+              "pm.test('Auth successful', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/login",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{username}}\", \"password\": \"{{password}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Place Standard Order",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var response = pm.response.json();",
+              "pm.environment.set('order_id', response.order_id);",
+              "pm.test('Order placed', () => pm.response.to.have.status(201));",
+              "pm.test('Order ID present', () => pm.expect(response.order_id).to.not.be.empty);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/orders",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{auth_token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"store_id\": \"{{store_id}}\", \"order_type\": \"dine_in\", \"customer_name\": \"{{customer_name}}\", \"items\": [{\"item_id\": \"WINGS_10PC\", \"flavor\": \"Original Hot\", \"quantity\": 1}]}"
+        }
+      }
+    }
+  ]
+}

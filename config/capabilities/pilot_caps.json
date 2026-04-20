@@ -1,0 +1,14 @@
+{
+  "platformName": "Android",
+  "platformVersion": "11.0",
+  "deviceName": "Pilot KDS",
+  "udid": "PILOT_DEVICE_UDID",
+  "appPackage": "com.wingstop.kds.pilot",
+  "appActivity": ".MainActivity",
+  "automationName": "UiAutomator2",
+  "noReset": true,
+  "fullReset": false,
+  "newCommandTimeout": 300,
+  "androidInstallTimeout": 90000,
+  "adbExecTimeout": 60000
+}

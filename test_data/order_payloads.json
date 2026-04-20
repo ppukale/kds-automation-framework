@@ -1,0 +1,51 @@
+{
+  "standard_order": {
+    "store_id": "STORE_001",
+    "order_type": "dine_in",
+    "items": [
+      {
+        "item_id": "WINGS_10PC",
+        "name": "10 PC Classic Wings",
+        "quantity": 1,
+        "flavor": "Original Hot",
+        "modifiers": []
+      },
+      {
+        "item_id": "FRIES_LG",
+        "name": "Large Fries",
+        "quantity": 1,
+        "modifiers": []
+      }
+    ],
+    "customer_name": "Test Customer",
+    "special_instructions": ""
+  },
+  "complex_order": {
+    "store_id": "STORE_001",
+    "order_type": "dine_in",
+    "items": [
+      {
+        "item_id": "WINGS_20PC",
+        "name": "20 PC Classic Wings",
+        "quantity": 1,
+        "flavor": "Lemon Pepper",
+        "modifiers": ["extra_sauce"]
+      },
+      {
+        "item_id": "WINGS_10PC",
+        "name": "10 PC Boneless Wings",
+        "quantity": 1,
+        "flavor": "Garlic Parmesan",
+        "modifiers": []
+      },
+      {
+        "item_id": "DRINK_LG",
+        "name": "Large Drink",
+        "quantity": 2,
+        "modifiers": ["no_ice"]
+      }
+    ],
+    "customer_name": "Complex Test",
+    "special_instructions": "No onions please"
+  }
+}

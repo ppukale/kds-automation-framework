@@ -1,0 +1,40 @@
+devices:
+  pilot:
+    name: "Pilot KDS"
+    udid: "PILOT_DEVICE_UDID"
+    platform_version: "11.0"
+    app_package: "com.wingstop.kds.pilot"
+    app_activity: ".MainActivity"
+    appium_port: 4723
+
+  gunner:
+    name: "Gunner KDS"
+    udid: "GUNNER_DEVICE_UDID"
+    platform_version: "11.0"
+    app_package: "com.wingstop.kds.gunner"
+    app_activity: ".MainActivity"
+    appium_port: 4724
+
+  bombardier:
+    name: "Bombardier KDS"
+    udid: "BOMBARDIER_DEVICE_UDID"
+    platform_version: "11.0"
+    app_package: "com.wingstop.kds.bombardier"
+    app_activity: ".MainActivity"
+    appium_port: 4725
+
+  wingman:
+    name: "Wingman KDS"
+    udid: "WINGMAN_DEVICE_UDID"
+    platform_version: "11.0"
+    app_package: "com.wingstop.kds.wingman"
+    app_activity: ".MainActivity"
+    appium_port: 4726
+
+  order_display:
+    name: "Order Display KDS"
+    udid: "ORDER_DISPLAY_DEVICE_UDID"
+    platform_version: "11.0"
+    app_package: "com.wingstop.kds.display"
+    app_activity: ".MainActivity"
+    appium_port: 4727

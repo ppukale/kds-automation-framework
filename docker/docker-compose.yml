@@ -1,0 +1,66 @@
+version: "3.8"
+
+services:
+  appium-pilot:
+    image: appium/appium:latest
+    ports:
+      - "4723:4723"
+    environment:
+      - APPIUM_PORT=4723
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+
+  appium-gunner:
+    image: appium/appium:latest
+    ports:
+      - "4724:4724"
+    environment:
+      - APPIUM_PORT=4724
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+
+  appium-bombardier:
+    image: appium/appium:latest
+    ports:
+      - "4725:4725"
+    environment:
+      - APPIUM_PORT=4725
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+
+  appium-wingman:
+    image: appium/appium:latest
+    ports:
+      - "4726:4726"
+    environment:
+      - APPIUM_PORT=4726
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+
+  appium-order-display:
+    image: appium/appium:latest
+    ports:
+      - "4727:4727"
+    environment:
+      - APPIUM_PORT=4727
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb
+    privileged: true
+
+  kds-tests:
+    build: .
+    depends_on:
+      - appium-pilot
+      - appium-gunner
+      - appium-bombardier
+      - appium-wingman
+      - appium-order-display
+    environment:
+      - APPIUM_HOST=appium-pilot
+      - MARKERS=smoke
+    volumes:
+      - ./reports:/app/reports

@@ -1,0 +1,45 @@
+orders:
+  - id: "ORDER_TC_001"
+    description: "Single item standard order"
+    type: "web"
+    items:
+      - name: "10 PC Classic Wings"
+        flavor: "Original Hot"
+        quantity: 1
+    expected_stations:
+      - pilot: "accept"
+      - gunner: "prepare"
+      - bombardier: "bump"
+      - wingman: "verify"
+      - order_display: "display"
+
+  - id: "ORDER_TC_002"
+    description: "Multi-item complex order via API"
+    type: "api"
+    items:
+      - name: "20 PC Classic Wings"
+        flavor: "Lemon Pepper"
+        quantity: 1
+      - name: "Large Fries"
+        quantity: 2
+    expected_stations:
+      - pilot: "accept"
+      - gunner: "prepare"
+      - bombardier: "bump"
+      - wingman: "verify"
+      - order_display: "display"
+
+  - id: "ORDER_TC_003"
+    description: "Order with special instructions"
+    type: "web"
+    items:
+      - name: "10 PC Boneless Wings"
+        flavor: "Garlic Parmesan"
+        quantity: 1
+    special_instructions: "Extra napkins"
+    expected_stations:
+      - pilot: "accept"
+      - gunner: "prepare"
+      - bombardier: "bump"
+      - wingman: "verify"
+      - order_display: "display"

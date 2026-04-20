@@ -1,0 +1,14 @@
+{
+  "platformName": "Android",
+  "platformVersion": "11.0",
+  "deviceName": "Order Display KDS",
+  "udid": "ORDER_DISPLAY_DEVICE_UDID",
+  "appPackage": "com.wingstop.kds.display",
+  "appActivity": ".MainActivity",
+  "automationName": "UiAutomator2",
+  "noReset": true,
+  "fullReset": false,
+  "newCommandTimeout": 300,
+  "androidInstallTimeout": 90000,
+  "adbExecTimeout": 60000
+}
